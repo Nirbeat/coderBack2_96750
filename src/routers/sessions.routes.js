@@ -3,7 +3,6 @@ import { userModel } from "../models/userModel.js";
 
 const router = Router();
 
-// ESTE ENDPOINT NOS PUEDE SERVIR PARA OBTENER LA SESION ACTUAL
 router.get("/current", async(req, res)=> {
     res.send(req.session.user);
 });
@@ -11,7 +10,6 @@ router.get("/current", async(req, res)=> {
 router.use(urlencoded({extended: false}));
 router.use(json());
 
-// ESTE ENDPOINT NOS PERMITE INICIAR SESION
 router.post("/login", async(req, res)=>{
     const {email, password} = req.body;
 

@@ -4,7 +4,6 @@
   "main": "index.js",
   "type": "module",
   "scripts": {
-    "start": "node src/app.js",
     "dev": "node --watch src/app.js"
   },
   "keywords": [],
@@ -23,6 +22,7 @@
     "install": "^0.13.0",
     "jsonwebtoken": "^9.0.3",
     "mongoose": "^8.20.1",
+    "nodemailer": "^7.0.13",
     "passport": "^0.7.0",
     "passport-github2": "^0.1.12",
     "passport-jwt": "^4.0.1",
