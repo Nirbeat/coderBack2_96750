@@ -1,5 +1,7 @@
-import { Router, json } from "express";
+import { Router, json, urlencoded } from "express";
 import { userModel } from "../models/userModel.js";
+import { hashPassword } from "../utils.js";
+import passport from "passport";
 
 const router = Router();
 
@@ -8,12 +10,14 @@ router.get("/", async (req, res) => {
     res.json(users);
 });
 
-router.use(json());
+router.use(json(), urlencoded({extended:false}));
 
-router.post("/", async (req, res) => {
-    const user = req.body;
-    const newUser =  await userModel.create(user);
-    res.json(newUser);
+router.post("/", passport.authenticate("register", {failureRedirect: "/register-failed", successRedirect: "/login"}), async (req, res) => {
+    // // APLICAR ACA HASHEO DE PASSWORD O DIRECTO EN EL MODEL CON UN PRE SAVE
+    // const user = req.body;
+    // user.password = hashPassword(user.password);
+    // await userModel.create(user);
+    // res.redirect("/login");
 });
 
 router.put("/", async (req, res) => {

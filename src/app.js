@@ -12,6 +12,9 @@ import { mongoConnect } from "./config/database.js";
 import session from "express-session";
 import MongoStore from "connect-mongo";
 
+import passport from "passport";
+import initializePassport from "./config/passport.js";
+
 const app = express();
 app.engine("handlebars", handlebars.engine());
 app.set("view engine", "handlebars");
@@ -20,6 +23,9 @@ app.set("views", __dirname + "/views");
 app.use(express.static(__dirname + "/public"));
 
 app.use(cookieParser());
+
+initializePassport();
+app.use(passport.initialize());
 
 // MOMENTANEAMENTE VAMOS A DEJAR EL MANEJO DE SESIONES CON MONGO
 app.use(session({
