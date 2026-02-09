@@ -11,6 +11,10 @@ router.get("/register", async (req, res) => {
     res.render("register");
 });
 
+router.get("/failed-register", async (req, res) =>{
+    res.send("el registro falló, intente de nuevo")
+});
+
 router.use(validateSession);
 // router.use(validateJwtSession);
 

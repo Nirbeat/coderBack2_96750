@@ -12,7 +12,8 @@ router.get("/", async (req, res) => {
 
 router.use(json(), urlencoded({extended:false}));
 
-router.post("/", passport.authenticate("register", {failureRedirect: "/register-failed", successRedirect: "/login"}), async (req, res) => {
+router.post("/", passport.authenticate("register", {failureRedirect: "/register-failed", successRedirect: "/login"})
+, async (req, res) => {
     // // APLICAR ACA HASHEO DE PASSWORD O DIRECTO EN EL MODEL CON UN PRE SAVE
     // const user = req.body;
     // user.password = hashPassword(user.password);
