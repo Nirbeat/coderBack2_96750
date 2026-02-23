@@ -29,8 +29,8 @@ app.use(passport.initialize());
 
 // MOMENTANEAMENTE VAMOS A DEJAR EL MANEJO DE SESIONES CON MONGO
 app.use(session({
-    cookie:{
-        maxAge: 30000,
+    cookie: {
+        maxAge: 3600000,
         httpOnly: true
     },
     store: MongoStore.create({
@@ -44,11 +44,13 @@ app.use(session({
     saveUninitialized: false
 }));
 
+app.use(passport.session());
+
 app.use("/api/sessions", sessionsRouter);
 app.use("/api/users", usersRouter);
 app.use("/", viewsRouter);
 
-app.listen(3000, ()=> {
+app.listen(3000, () => {
     console.log("servidor escuchando en el puerto 3000");
-    mongoConnect().then(()=> console.log("conectado a la DB"))
+    mongoConnect().then(() => console.log("conectado a la DB"))
 });
