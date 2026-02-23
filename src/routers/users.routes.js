@@ -10,33 +10,23 @@ router.get("/", async (req, res) => {
     res.json(users);
 });
 
-router.use(json(), urlencoded({extended:false}));
+router.use(json(), urlencoded({ extended: false }));
 
-router.post("/", passport.authenticate("register", {failureRedirect: "/register-failed", successRedirect: "/login"})
-, async (req, res) => {
-    // // APLICAR ACA HASHEO DE PASSWORD O DIRECTO EN EL MODEL CON UN PRE SAVE
-    // const user = req.body;
-    // user.password = hashPassword(user.password);
-    // await userModel.create(user);
-    // res.redirect("/login");
-});
+router.post("/", passport.authenticate("register", { failureRedirect: "/register-failed", successRedirect: "/login" }));
 
-router.put("/", async (req, res) => {
-    // TENIENDO LAS SESIONES NO HARIA FALTA EXTRAER DE QUERY O PARAM LA DATA
-    // SIEMPRE VA A DEPENDER DEL OBJETIVO DEL ENDPOINT: SI LO MANEJA EL USUARIO
-    // O SI ES PARA QUE UN ADMIN GESTIONE LOS USUARIOS
-    const {email} = req.query;
+// VAMOS A CONSIDERAR QUE ESTOS ENDPOINTS NO LOS VA A MANEJAR EL USUARIO,
+// ES DECIR, NO SON LOS ENDPOINTS QUE SE VAN A USAR EN EL FRONTEND
+// SON ENDPOINTS PARA QUE UN ADMIN GESTIONE LOS USUARIOS
+router.put("/:email", async (req, res) => {
+    const { email } = req.params;
     const update = req.body;
-    const updatedUser = await userModel.updateOne({email}, update);
+    const updatedUser = await userModel.updateOne({ email }, update);
     res.json(updatedUser);
 });
 
-router.delete("/", async (req, res) => {
-    // TENIENDO LAS SESIONES NO HARIA FALTA EXTRAER DE QUERY O PARAM LA DATA
-    // SIEMPRE VA A DEPENDER DEL OBJETIVO DEL ENDPOINT: SI LO MANEJA EL USUARIO
-    // O SI ES PARA QUE UN ADMIN GESTIONE LOS USUARIOS
-    const {email} = req.body;
-    const deletedUser = await userModel.deleteOne({email});
+router.delete("/:email", async (req, res) => {
+    const { email } = req.params;
+    const deletedUser = await userModel.deleteOne({ email });
 
     res.json(deletedUser);
 });
