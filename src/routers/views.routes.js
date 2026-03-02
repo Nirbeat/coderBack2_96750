@@ -1,7 +1,5 @@
 import { Router } from "express";
-import { validateJwtSession, validateSession } from "../middlewares/session.middlewares.js";
-import passport from "passport";
-import { customPassportCall } from "../utils.js";
+import { validateSession } from "../middlewares/session.middlewares.js";
 
 const router = Router();
 
@@ -17,11 +15,7 @@ router.get("/failed-register", async (req, res) => {
     res.send("el registro falló, intente de nuevo")
 });
 
-// --- ESTRATEGIA CON SESSIONS ---
-router.use(validateSession); // O el middleware que prefieras para sesiones
-
-// --- ESTRATEGIA CON JWT ---
-// router.use(customPassportCall("jwt"));
+router.use(validateSession); 
 
 router.get("/profile", async (req, res) => {
     res.render("profile", {

@@ -1,4 +1,4 @@
-import { model, Schema } from "mongoose";
+import { model, Schema, Types } from "mongoose";
 
 const userSchema = new Schema({
     first_name : String,
@@ -15,8 +15,11 @@ const userSchema = new Schema({
         type: String,
         enum:["user", "admin"],
         default: "user"
+    },
+    cart:{
+        type: Types.ObjectId,
+        ref: "carts"
     }
-
 });
 
 export const userModel = model("user", userSchema);

@@ -18,8 +18,6 @@ function initializePassport() {
         },
             async (req, email, password, done) => {
                 try {
-                    // HICE UN CAMBIO EN EL FRONT PARA MOSTRAR LA UTILIDAD DE
-                    // passReqToCallback Y GUARDAR MAS CAMPOS DE FORMULARIO
                     const user = req.body;
                     const userExists = await userModel.findOne({ email });
                     if (userExists) {
@@ -88,8 +86,7 @@ function initializePassport() {
             return done(error);
         }
     }))
-    // ESTAS FUNCIONES QUE SIGUEN SE USAN SOLO CUANDO SE MANEJA SESSION
-    // SI SE USA JWT NO VAN A APORTAR NADA
+
     passport.serializeUser((user, done) => {
         return done(null, user._id);
     });

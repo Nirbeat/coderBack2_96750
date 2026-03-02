@@ -27,9 +27,6 @@ export function verifyPassword(password, hashedPassword) {
 }
 
 export function cookieExtractor(req) {
-    let token = null;
-    // ACA ESTABA EL ERROR DE LA CLASE, HABÍA QUE RETORNAR LA COOKIE PARA
-    // QUE LA LEA
     if (req && req.cookies) return req.cookies["jwt"];
 }
 
