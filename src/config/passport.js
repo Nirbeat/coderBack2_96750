@@ -5,6 +5,7 @@ import { cookieExtractor } from "../utils.js";
 import { ExtractJwt, Strategy as JWTStrategy } from "passport-jwt";
 import { userModel } from "../models/userModel.js";
 import { hashPassword, verifyPassword } from "../utils.js";
+import { env } from "./env.js";
 
 function initializePassport() {
 
@@ -57,9 +58,9 @@ function initializePassport() {
     )
 
     passport.use("github", new GitHubStrategy({
-        clientID: "Ov23liocW2moVwr1yeAb",
-        clientSecret: "240ca509dde37339a2c29d75288748bc544fbb7d",
-        callbackURL: "http://localhost:3000/api/sessions/github-login"
+        clientID: env.GITHUB_CLIENT,
+        clientSecret: env.GITHUB_SECRET,
+        callbackURL: env.GITHUB_CALLBACKURL
     },
         async (accessToken, refreshToken, profile, done) => {
             const { _json } = profile;
@@ -79,7 +80,7 @@ function initializePassport() {
 
     passport.use("jwt", new JWTStrategy({
         jwtFromRequest: ExtractJwt.fromExtractors([cookieExtractor]),
-        secretOrKey: "soyelsecretodejwt"
+        secretOrKey: env.JWT_SECRET
     }, async (payload, done) => {
         try {
             return done(null, payload);

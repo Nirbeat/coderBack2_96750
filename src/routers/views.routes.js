@@ -29,4 +29,7 @@ router.get("/profile", async (req, res) => {
     });
 });
 
+router.use((req, res)=>{
+    res.status(404).send("no se encuentra la página")
+});
 export default router;

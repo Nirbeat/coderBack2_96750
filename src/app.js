@@ -2,8 +2,10 @@ import express from "express";
 import __dirname from "./utils.js";
 import handlebars from "express-handlebars";
 import cookieParser from "cookie-parser";
+import { env } from "./config/env.js";
 
-import usersRouter from "./routers/users.routes.js";
+// import usersRouter from "./routers/users.routes.js";
+import UsersRouter from "./routers/custom/UsersRouter.js";
 import sessionsRouter from "./routers/sessions.routes.js"
 import viewsRouter from "./routers/views.routes.js"
 
@@ -14,6 +16,7 @@ import MongoStore from "connect-mongo";
 
 import passport from "passport";
 import initializePassport from "./config/passport.js";
+
 
 const app = express();
 app.engine("handlebars", handlebars.engine());
@@ -34,12 +37,12 @@ app.use(session({
         httpOnly: true
     },
     store: MongoStore.create({
-        mongoUrl: "mongodb://localhost:27017/96750",
+        mongoUrl: env.MONGO_URL,
         ttl: 60,
         autoRemove: "interval",
         autoRemoveInterval: 70
     }),
-    secret: "soyelsecretopoderosodelacookie",
+    secret: env.COOKIE_SECRET,
     resave: false,
     saveUninitialized: false
 }));
@@ -47,10 +50,10 @@ app.use(session({
 app.use(passport.session());
 
 app.use("/api/sessions", sessionsRouter);
-app.use("/api/users", usersRouter);
+app.use("/api/users", UsersRouter.getRouter());
 app.use("/", viewsRouter);
 
-app.listen(3000, () => {
-    console.log("servidor escuchando en el puerto 3000");
+app.listen(env.PORT, () => {
+    console.log("servidor escuchando en el puerto " + env.PORT);
     mongoConnect().then(() => console.log("conectado a la DB"))
 });

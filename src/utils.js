@@ -3,6 +3,7 @@ import { fileURLToPath } from "url";
 import jwt from "jsonwebtoken";
 import bcrypt from "bcrypt";
 import passport from "passport";
+import { env } from "./config/env.js";
 
 const filePath = fileURLToPath(import.meta.url);
 const __dirname = dirname(filePath);
@@ -10,7 +11,7 @@ const __dirname = dirname(filePath);
 export default __dirname;
 
 export function generateToken(user) {
-    return jwt.sign(user, "soyelsecretodejwt");
+    return jwt.sign(user, env.JWT_SECRET);
 }
 
 export function validateToken(token, secret) {

@@ -1,5 +1,6 @@
 import { connect } from "mongoose";
+import { env } from "./env.js";
 
 export async function mongoConnect(){
-    await connect("mongodb://localhost:27017/96750");
+    await connect(env.MONGO_URL);
 }

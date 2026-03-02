@@ -1,4 +1,5 @@
 import { validateToken } from "../utils.js";
+import { env } from "../config/env.js";
 
 export async function validateSession(req, res, next) {
     // Si usas Passport con sesiones, el usuario está en req.user
@@ -14,7 +15,7 @@ export async function validateSession(req, res, next) {
 export async function validateJwtSession(req, res, next) {
 
     if (req.cookies.jwt) {
-        const user = validateToken(req.cookies.jwt, "soyelsecretodejwt");
+        const user = validateToken(req.cookies.jwt, env.JWT_SECRET);
         req.user = user;
         next();
     } else {
