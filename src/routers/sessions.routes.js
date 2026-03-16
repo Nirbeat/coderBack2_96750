@@ -1,23 +1,18 @@
 import { Router, json, urlencoded } from "express";
 import passport from "passport";
+import { authenticateConfig } from "../config/passport.js";
+import { currentSession, logout } from "../controllers/sessions.controllers.js";
 
 const router = Router();
 
-router.get("/current", async (req, res) => {
-    res.send(req.user || req.session.user);
-});
+router.get("/current", currentSession);
 
-router.get("/github-login", passport.authenticate("github", { failureRedirect: "/login-failed", successRedirect: "/profile" }));
+router.get("/github-login", passport.authenticate("github", authenticateConfig));
 
-router.use(json(),urlencoded({ extended: false }));
+router.use(json(), urlencoded({ extended: false }));
 
-router.post("/login", passport.authenticate("login", { failureRedirect: "/login-failed", successRedirect: "/profile" }));
+router.post("/login", passport.authenticate("login", authenticateConfig));
 
-router.post("/logout", async (req, res) => {
-    req.session.destroy();
-    res.clearCookie("connect.sid")
-    // .send("Sesión finalizada");
-    .json({message: "sesion finalizada"})
-});
+router.post("/logout", logout);
 
 export default router;

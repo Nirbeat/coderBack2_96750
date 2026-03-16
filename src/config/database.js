@@ -1,23 +1,19 @@
 import { connect } from "mongoose";
 import { env } from "./env.js";
 
-// export async function mongoConnect(){
-//     await connect(env.MONGO_URL);
-// }
-
-export default class MongoSingleton{
+export default class MongoSingleton {
     static #instance;
-    constructor(){
+    constructor() {
         connect(env.MONGO_URL)
     }
 
-    static getInstance(){
-        if(this.#instance){
+    static getInstance() {
+        if (this.#instance) {
             console.log("ya habia una instancia conectada");
             return this.#instance;
-        }else{
+        } else {
             this.#instance = new MongoSingleton();
-            console.log("se ha conectado la instancia unica");
+            console.log("conectado a la db");
             return this.#instance;
         }
     }

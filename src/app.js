@@ -13,7 +13,7 @@ import viewsRouter from "./routers/views.routes.js"
 import MongoSingleton from "./config/database.js";
 
 import session from "express-session";
-import MongoStore from "connect-mongo";
+import { sessionConfig } from "./config/session.js";
 
 import passport from "passport";
 import initializePassport from "./config/passport.js";
@@ -31,25 +31,11 @@ app.use(cookieParser());
 initializePassport();
 app.use(passport.initialize());
 
-app.use(session({
-    cookie: {
-        maxAge: 3600000,
-        httpOnly: true
-    },
-    store: MongoStore.create({
-        mongoUrl: env.MONGO_URL,
-        ttl: 60,
-        autoRemove: "interval",
-        autoRemoveInterval: 70
-    }),
-    secret: env.COOKIE_SECRET,
-    resave: false,
-    saveUninitialized: false
-}));
+app.use(session(sessionConfig));
 
 app.use(passport.session());
 
-app.use(cors({origin: ["http://127.0.0.1:5500"]}));
+app.use(cors({ origin: ["http://127.0.0.1:5500"] }));
 
 app.use("/api/sessions", sessionsRouter);
 app.use("/api/users", usersRouter);
