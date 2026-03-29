@@ -10,6 +10,7 @@ export class UsersDTO {
     }
 
     saveUser(user) {
+        console.log(user);
         return {
             _id: user._id,
             first_name: user.first_name,

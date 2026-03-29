@@ -18,6 +18,8 @@ import { sessionConfig } from "./config/session.js";
 import passport from "passport";
 import initializePassport from "./config/passport.js";
 
+import nodemailer from "nodemailer";
+
 const app = express();
 
 app.engine("handlebars", handlebars.engine());

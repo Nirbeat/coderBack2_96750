@@ -4,9 +4,10 @@ import { Strategy as GitHubStrategy } from "passport-github2";
 import { cookieExtractor } from "../utils.js";
 import { ExtractJwt, Strategy as JWTStrategy } from "passport-jwt";
 import UsersDAO from "../models/dao/UsersDAOMongo.js";
-import { hashPassword, verifyPassword } from "../utils.js";
+import { verifyPassword } from "../utils.js";
 import { UsersDTO } from "../models/dto/UsersDTO.js";
 import { env } from "./env.js";
+import { welcome } from "./mailing.js";
 
 // -------------OBJETOS DE CONFIGURACION------------------
 // -------------------------------------------------------
@@ -35,6 +36,11 @@ const jwtConfig = {
 
 // ----------------------------CALLBACKS------------------
 // -------------------------------------------------------
+
+// EN LAS FUNCIONES DE LAS ESTRATEGIAS VERAN QUE USAMOS EL DAO EN LUGAR DEL 
+// SERVICE
+// ESTO SE DEBE A QUE, EN REALIDAD, ESTAS FUCNIONES SON EL SERVICIO EN SI
+// MISMO
 async function githubCall(accessToken, refreshToken, profile, done) {
     const { _json } = profile;
     const user = await UsersDAO.findByEmail(profile._json.id);
@@ -60,6 +66,13 @@ async function registerCall(req, email, password, done) {
             return done(null, false);
         }
         const newUser = await UsersDAO.create(new UsersDTO().saveUser(user));
+
+        console.log(newUser);
+        if (newUser) {
+            await welcome(newUser.email);
+        } else {
+            return done(new Error("no se pudo crear el usuario"), false);
+        }
         return done(null, newUser);
     } catch (error) {
         return done(error.message);

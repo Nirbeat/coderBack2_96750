@@ -15,7 +15,7 @@ class UsersDAO {
     }
 
     async findByEmail(email) {
-        return userModel.find({ email }).lean();
+        return userModel.findOne({ email }).lean();
     }
 
     async create(user) {
